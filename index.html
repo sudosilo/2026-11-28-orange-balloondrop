@@ -402,7 +402,7 @@ function update(dt){
     if(MIS>=0&&S.goal>=CFG.goal.n&&!S.done){S.done=true;S.endT=0;tick('GOAL REACHED!','pink');}
     if(S.done){S.endT+=dt;if(S.endT>1.4)finish(true);}
     else if(MIS>=0&&S.wet>=3){S.endT+=dt;if(S.endT>1.2)finish(false,'The plane got soaked. Dodge sideways or climb above their range.');}
-    else if(S.bal<=0&&S.balloons.length===0){S.endT+=dt;if(S.endT>1.2)finish(false,'Out of balloons. '+goalText(CFG.goal)+': got '+S.goal+'.');}
+    else if(S.bal<=0&&S.balloons.length===0){S.endT+=dt;if(S.endT>1.2)finish(false,MIS>=0?'Out of balloons. '+goalText(CFG.goal)+': got '+S.goal+'.':'');}
   }
   $('hScore').textContent=S.score;$('hBal').textContent=S.bal;$('hAlt').textContent='x'+(Math.round(S.alt/60*10)/10);
   $('hWind').textContent=S.wind===0?'0':(S.wind<0?'< ':'')+Math.abs(S.wind)+(S.wind>0?' >':'');
@@ -596,8 +596,7 @@ let last=performance.now();
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(tickT>0){tickT-=dt;if(tickT<=0)$('ticker').className='';}
-  if(S&&!S.demo)update(dt);
-  draw();
+  try{if(S&&!S.demo)update(dt);draw();}catch(e){console.error(e);}
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

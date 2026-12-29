@@ -48,7 +48,7 @@ canvas{position:absolute;inset:0;display:block}
 .mis{margin-top:6px;width:100%;text-align:left;padding:8px 10px;font-size:16px;display:block}
 .mis small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
 .mis.done{background:#d9efc9;border-color:var(--green)}
-/* ORANGE PHONE EDIT */
+/* BLUE PHONE EDIT */
 .card .go.arcade{background:linear-gradient(90deg,#ffd0e4,#fff0b0,#c9f0d8,#c8e6fb);border-color:#c2487f;color:#7a1a4a;font-size:23px;min-height:64px}
 #glit{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 160px);width:74px;height:74px;border-radius:50%;font-size:13px;line-height:1.1;background:linear-gradient(0deg,#ff9cc8 var(--f,0%),var(--panel) var(--f,0%));border:3px solid #c2487f;color:#5a1636}
 #glit.ready{background:conic-gradient(#ff9cc8,#ffe27a,#b9ec7e,#8fe0f2,#cbb0ff,#ff9cc8);animation:gl .5s infinite alternate}
@@ -597,7 +597,7 @@ function drawDoor(){
   ctx.fillStyle='#c27a12';ctx.font='900 11px '+getComputedStyle(document.body).fontFamily;ctx.textAlign='center';ctx.fillText('BAY DOOR  KEEP HANDS CLEAR  HAVE FUN',W/2,y1+17);
 }
 
-/* ORANGE PHONE EDIT: Frown Squadron arcade mode. Grumpy planes, entourage, tail gunner duck, glitter bomb, giant bosses */
+/* BLUE PHONE EDIT: Frown Squadron arcade mode. Grumpy planes, entourage, tail gunner duck, glitter bomb, giant bosses */
 const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const GOO=['#9a8f9a','#5f5560'];
 const POWS=['SPLORT!','KERSPLAT!','BLORP!','SQUISH!','FWOMP!','SPLOOSH!','BONK!','GLORP!'];
@@ -943,7 +943,7 @@ function drawBossBar(){
   ctx.fillStyle='#ffffff';ctx.fillRect(x,y,w,16);ctx.fillStyle='#ff5fa2';ctx.fillRect(x,y,w*(1-b.hp/b.max),16);ctx.strokeStyle='#2e3338';ctx.lineWidth=2;ctx.strokeRect(x,y,w,16);
   ctx.fillStyle='#2e3338';ctx.font='900 11px '+getComputedStyle(document.body).fontFamily;ctx.textAlign='center';ctx.fillText(b.n+'  HAPPINESS',W/2,y+12);
 }
-/* END ORANGE PHONE EDIT */
+/* END BLUE PHONE EDIT */
 
 function draw(){
   if(!S){NIGHT=false;CFG=MODES.free;S={px:0,py:performance.now()/1000*20,alt:110,vx:0,bank:0,speed:20,targets:[],splats:[],balloons:[],parts:[],clouds:[],shots:[],door:[],wind:0,demo:true};}
